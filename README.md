@@ -83,7 +83,7 @@ Layers: **router** (HTTP) -> **schemas** (validation) -> **repository** (SQL) ->
 
 ## 5. Run it
 
-Requires Python 3.10+.
+Requires Python 3.9+.
 
 ```bash
 python -m venv .venv
@@ -145,4 +145,3 @@ AI tools were used in this project, as the assignment requires me to declare:
   the initial version of the code, tests and this README.
 - I reviewed the code, ran it, and I am able to explain every part of it.
 
-> *(Student: edit this section so it exactly matches the tools you really used.)*

@@ -1,5 +1,6 @@
 """Bearer-token authentication as a reusable FastAPI dependency."""
 import secrets
+from typing import Optional
 
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -11,7 +12,7 @@ bearer_scheme = HTTPBearer(auto_error=False)
 
 
 def require_token(
-    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    credentials: Optional[HTTPAuthorizationCredentials] = Depends(bearer_scheme),
 ) -> None:
     """Allow the request only if it carries 'Authorization: Bearer <API_TOKEN>'."""
     # compare_digest takes the same time for every input, so an attacker cannot

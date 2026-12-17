@@ -1,6 +1,6 @@
 """Pydantic models: what the client may send and what the API returns."""
 from datetime import date, timedelta
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -62,15 +62,15 @@ class LoanPatch(BaseModel):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    item_name: ItemName | None = None
-    borrower_name: BorrowerName | None = None
-    quantity: Quantity | None = None
-    deposit_amount: Deposit | None = None
-    condition_on_loan: ConditionType | None = None
-    status: StatusType | None = None
-    is_insured: bool | None = None
-    loan_date: date | None = None
-    due_date: date | None = None
+    item_name: Optional[ItemName] = None
+    borrower_name: Optional[BorrowerName] = None
+    quantity: Optional[Quantity] = None
+    deposit_amount: Optional[Deposit] = None
+    condition_on_loan: Optional[ConditionType] = None
+    status: Optional[StatusType] = None
+    is_insured: Optional[bool] = None
+    loan_date: Optional[date] = None
+    due_date: Optional[date] = None
 
     @model_validator(mode="after")
     def check_something_was_sent(self) -> "LoanPatch":

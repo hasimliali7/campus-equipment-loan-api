@@ -1,7 +1,7 @@
 """CRUD endpoints for /loans. All of them require the bearer token."""
 import sqlite3
 from datetime import date
-from typing import Annotated
+from typing import Annotated, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
@@ -43,8 +43,8 @@ def create_loan(payload: LoanCreate, db: DbDep) -> LoanRead:
 @router.get("", response_model=list[LoanRead])
 def list_loans(
     db: DbDep,
-    status_filter: Annotated[StatusType | None, Query(alias="status")] = None,
-    borrower: Annotated[str | None, Query(min_length=2, max_length=80)] = None,
+    status_filter: Annotated[Optional[StatusType], Query(alias="status")] = None,
+    borrower: Annotated[Optional[str], Query(min_length=2, max_length=80)] = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> list[LoanRead]:

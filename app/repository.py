@@ -5,7 +5,7 @@ formatting, which prevents SQL injection. The only f-string builds the list of
 column names in UPDATE, and those names are checked against a whitelist first.
 """
 import sqlite3
-from typing import Any
+from typing import Any, Optional
 
 UPDATABLE_FIELDS = frozenset(
     {
@@ -47,7 +47,7 @@ def create_loan(conn: sqlite3.Connection, data: dict[str, Any]) -> dict[str, Any
     return created
 
 
-def get_loan(conn: sqlite3.Connection, loan_id: int) -> dict[str, Any] | None:
+def get_loan(conn: sqlite3.Connection, loan_id: int) -> Optional[dict[str, Any]]:
     """SELECT one loan by id, or None when it does not exist."""
     row = conn.execute("SELECT * FROM loans WHERE id = ?", (loan_id,)).fetchone()
     return dict(row) if row else None
@@ -55,8 +55,8 @@ def get_loan(conn: sqlite3.Connection, loan_id: int) -> dict[str, Any] | None:
 
 def list_loans(
     conn: sqlite3.Connection,
-    status: str | None = None,
-    borrower: str | None = None,
+    status: Optional[str] = None,
+    borrower: Optional[str] = None,
     limit: int = 20,
     offset: int = 0,
 ) -> list[dict[str, Any]]:
@@ -81,7 +81,7 @@ def list_loans(
 
 def update_loan(
     conn: sqlite3.Connection, loan_id: int, changes: dict[str, Any]
-) -> dict[str, Any] | None:
+) -> Optional[dict[str, Any]]:
     """UPDATE only the given columns. Returns the new row, or None if no such id."""
     unknown = set(changes) - UPDATABLE_FIELDS
     if unknown:
